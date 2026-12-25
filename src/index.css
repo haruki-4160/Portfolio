@@ -2,9 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Haruki Signature Edition — Lavender & Silver Cyber-Editorial Tokens */
 :root {
-  --glass-border: rgba(255, 255, 255, 0.6);
-  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --sig-canvas: #EAE9F2;
+  --sig-sheet: #FFFFFF;
+  --sig-bg: #F7F7FB;
+  --sig-surface: #EFEFF6;
+  --sig-panel: #ECEBF4;
+  --sig-border: #D5D2E4;
+  --sig-divider: #DDDCE9;
+  --sig-reticle: #9E8FD8;
+  --sig-dot-grid: #D8D4E8;
+  --sig-text: #191822;
+  --sig-muted: #616375;
+  --sig-accent: #7151CE;
+  --sig-accent-soft: #A593DE;
+  --sig-accent-ring: #B2A3E6;
+  --sig-glow-opacity: 0.16;
+  --sig-sq-0: #E7E5F0;
+  --sig-sq-1: #CFC7EA;
+  --sig-sq-2: #A593DE;
+  --sig-sq-3: #7151CE;
+  --sig-sq-4: #4F33A8;
+  --sig-status-dot: #16A34A;
+  --sig-status-bg: #EAF7EF;
+  --sig-status-border: #BBE5CA;
+  --sig-status-text: #166534;
+  --sig-chip-bg: #ECE8F8;
+  --sig-chip-border: #D2C9EF;
+  --sig-chip-text: #493196;
+  --sig-bar-bg: rgba(247, 247, 251, 0.88);
+  --sig-shadow: 0 1px 2px rgba(25, 24, 34, 0.04), 0 8px 28px -12px rgba(73, 49, 150, 0.10);
+}
+
+.dark {
+  --sig-canvas: #08080C;
+  --sig-sheet: #0A0A0F;
+  --sig-bg: #0E0E14;
+  --sig-surface: #15141E;
+  --sig-panel: #171622;
+  --sig-border: #2B2A3B;
+  --sig-divider: #252334;
+  --sig-reticle: #7C65CC;
+  --sig-dot-grid: #242235;
+  --sig-text: #F1F2F7;
+  --sig-muted: #9CA3B5;
+  --sig-accent: #B99FF0;
+  --sig-accent-soft: #8A6BE8;
+  --sig-accent-ring: #765DC9;
+  --sig-glow-opacity: 0.34;
+  --sig-sq-0: #1C1B27;
+  --sig-sq-1: #322C4C;
+  --sig-sq-2: #594C89;
+  --sig-sq-3: #8A6BE8;
+  --sig-sq-4: #C9BBFD;
+  --sig-status-dot: #22C55E;
+  --sig-status-bg: #11241A;
+  --sig-status-border: #1E462E;
+  --sig-status-text: #86EFAC;
+  --sig-chip-bg: #1C192D;
+  --sig-chip-border: #352F54;
+  --sig-chip-text: #D5C8FB;
+  --sig-bar-bg: rgba(14, 14, 20, 0.88);
+  --sig-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 14px 36px -16px rgba(0, 0, 0, 0.65);
 }
 
 html, body {
@@ -13,78 +73,234 @@ html, body {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: var(--sig-canvas);
+  color: var(--sig-text);
+  font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 }
 
-.light {
-  --glass-border: rgba(255, 255, 255, 0.7);
-}
-
-/* Custom smooth scrollbar */
+/* Custom sleek lavender-tinted scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(203, 213, 225, 0.6);
+  background: var(--sig-canvas);
 }
-.dark ::-webkit-scrollbar-track {
-  background: rgba(8, 8, 14, 0.95);
-}
-
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.7);
-  border-radius: 4px;
-}
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(59, 130, 246, 0.35);
+  background: var(--sig-border);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.9);
-}
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(96, 165, 250, 0.6);
+  background: var(--sig-accent-soft);
 }
 
-/* Brushed Silver (Light) & Rich Obsidian Glass (Dark) */
-.glass-panel {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(226, 232, 240, 0.65) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 
-    0 16px 36px -6px rgba(71, 85, 105, 0.12),
-    0 4px 12px -2px rgba(71, 85, 105, 0.06),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+/* Subtle 24px dot-grid texture */
+.sig-dot-grid {
+  background-image: radial-gradient(circle at 2px 2px, var(--sig-dot-grid) 1px, transparent 0);
+  background-size: 24px 24px;
 }
 
-.dark .glass-panel {
-  background: linear-gradient(135deg, rgba(16, 18, 28, 0.75) 0%, rgba(10, 11, 18, 0.85) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 
-    0 20px 50px rgba(0, 0, 0, 0.7),
-    inset 0 1px 1px 0 rgba(147, 197, 253, 0.15),
-    inset 0 0 25px rgba(59, 130, 246, 0.03);
+/* Top-edge lavender gradient hairline */
+.sig-top-hairline {
+  position: relative;
+}
+.sig-top-hairline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--sig-accent) 22%,
+    var(--sig-accent-soft) 55%,
+    transparent 100%
+  );
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 2;
 }
 
-/* Grid overlay */
-.bg-tech-grid {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(71, 85, 105, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(71, 85, 105, 0.09) 1px, transparent 1px);
+/* Signature card surface */
+.sig-card {
+  position: relative;
+  background-color: var(--sig-bg);
+  border: 1.5px solid var(--sig-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--sig-shadow);
+  transition: border-color 0.22s ease, transform 0.22s ease, background-color 0.25s ease;
 }
 
-.dark .bg-tech-grid {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+.sig-card-interactive:hover {
+  border-color: var(--sig-accent-soft);
 }
 
-/* Glow Text Utilities */
-.glow-text-sapphire {
-  text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+.sig-surface {
+  background-color: var(--sig-surface);
+  border: 1.2px solid var(--sig-border);
+  border-radius: 12px;
 }
 
-.glow-text-ice {
-  text-shadow: 0 0 20px rgba(147, 197, 253, 0.6);
+.sig-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background-color: var(--sig-chip-bg);
+  border: 1px solid var(--sig-chip-border);
+  color: var(--sig-chip-text);
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.sig-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--sig-status-bg);
+  border: 1.2px solid var(--sig-status-border);
+  color: var(--sig-status-text);
+  border-radius: 7px;
+  font-weight: 700;
+}
+
+.sig-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--sig-accent);
+  color: #FFFFFF;
+  border: 1px solid var(--sig-accent);
+  border-radius: 9px;
+  font-weight: 700;
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.dark .sig-btn-primary {
+  color: #0E0E14;
+}
+.sig-btn-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -10px var(--sig-accent);
+}
+
+.sig-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--sig-chip-bg);
+  color: var(--sig-chip-text);
+  border: 1px solid var(--sig-chip-border);
+  border-radius: 9px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+.sig-btn-ghost:hover {
+  border-color: var(--sig-accent);
+  transform: translateY(-1px);
+}
+
+/* Signature Keyframes */
+@keyframes sigPop {
+  0%, 6% { opacity: 0.18; transform: scale(0.5); }
+  14%, 84% { opacity: 1; transform: scale(1); }
+  93%, 100% { opacity: 0.18; transform: scale(0.5); }
+}
+
+@keyframes sigPulse {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.38; }
+}
+
+@keyframes sigBlink {
+  0%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0.08; }
+}
+
+@keyframes sigSweep {
+  0%, 14% { transform: translateX(-160%); opacity: 0; }
+  28%, 72% { opacity: 0.55; }
+  86%, 100% { transform: translateX(360%); opacity: 0; }
+}
+
+@keyframes sigWave {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.45; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes sigOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.sig-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sigPop 12s infinite both;
+}
+
+.sig-blink {
+  animation: sigBlink 1.15s steps(1, end) infinite;
+}
+
+.sig-pulse {
+  animation: sigPulse 4.5s ease-in-out infinite;
+}
+
+.sig-sweep {
+  animation: sigSweep 10s infinite linear;
+  pointer-events: none;
+}
+
+.sig-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sigWave 2.6s ease-in-out infinite;
+}
+
+.sig-orbit {
+  animation: sigOrbit 24s linear infinite;
+}
+
+/* Styled range inputs for vinyl deck */
+input[type="range"].sig-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--sig-sq-1);
+  border-radius: 9999px;
+  cursor: pointer;
+}
+input[type="range"].sig-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: var(--sig-accent);
+  border: 1.5px solid var(--sig-bg);
+  box-shadow: 0 0 0 1px var(--sig-accent-ring);
+}
+input[type="range"].sig-range::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: var(--sig-accent);
+  border: 1.5px solid var(--sig-bg);
+}
+
+/* Tabular numbers for telemetry KPIs */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sig-pop, .sig-blink, .sig-pulse, .sig-sweep, .sig-wave, .sig-orbit {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { soundFx } from '../../utils/soundEffects';
 
@@ -12,16 +12,17 @@ export default function SoundToggle() {
 
   return (
     <button
+      type="button"
       onClick={handleToggle}
-      className={`p-2 sm:px-3 sm:py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-1.5 transition-all cursor-pointer border shadow-sm ${
+      className={`px-2.5 py-1.5 rounded-[9px] text-[11px] font-mono font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer border ${
         enabled
-          ? 'bg-blue-500/10 text-blue-600 dark:text-sky-400 border-blue-500/30 hover:bg-blue-500/20 shadow-blue-500/10'
-          : 'bg-slate-200/80 dark:bg-white/5 text-slate-500 dark:text-slate-400 border-slate-300 dark:border-white/10 hover:bg-slate-300 dark:hover:bg-white/10'
+          ? 'bg-[var(--sig-chip-bg)] text-[var(--sig-chip-text)] border-[var(--sig-chip-border)]'
+          : 'bg-[var(--sig-surface)] text-[var(--sig-muted)] border-[var(--sig-border)] hover:text-[var(--sig-text)]'
       }`}
-      title={enabled ? "Tactile UI Sounds: ON" : "Tactile UI Sounds: OFF"}
+      title={enabled ? 'Tactile UI Sounds: ON' : 'Tactile UI Sounds: OFF'}
     >
-      {enabled ? <Volume2 className="w-3.5 h-3.5 text-blue-500 dark:text-sky-400" /> : <VolumeX className="w-3.5 h-3.5" />}
-      <span className="hidden sm:inline-block text-[11px]">{enabled ? 'SFX ON' : 'SFX OFF'}</span>
+      {enabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+      <span className="hidden sm:inline">{enabled ? 'SFX ON' : 'SFX OFF'}</span>
     </button>
   );
 }

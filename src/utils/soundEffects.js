@@ -52,7 +52,7 @@ class SoundEngine {
 
       // Select interactive elements
       const interactiveEl = target.closest(
-        'button, a, [role="button"], input[type="range"], input[type="checkbox"], input[type="radio"], select, .cursor-pointer, [data-sound="hover"], .cyber-card'
+        'button, a, [role="button"], input[type="range"], input[type="checkbox"], input[type="radio"], select, .cursor-pointer, [data-sound="hover"], .sig-card-interactive'
       );
 
       if (interactiveEl && interactiveEl !== this.lastHoverTarget) {

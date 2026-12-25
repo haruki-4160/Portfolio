@@ -1,125 +1,141 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Shield, Terminal, FileText, Download } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import SignatureCard, { SectionEyebrow } from '../components/Signature/SignatureCard';
 import DiscordPresence from '../components/DiscordPresence/DiscordPresence';
-import FloatingFolder from '../components/FloatingFolder/FloatingFolder';
-import { ScrollRevealContainer, ScrollRevealItem } from '../components/ScrollReveal/ScrollReveal';
-import { 
-  Shield, 
-  Terminal, 
-  Sparkles, 
-  Laptop, 
-  Code2, 
-  GraduationCap, 
-  Lock,
-  Network,
-  Cpu,
-  Bot
-} from 'lucide-react';
 
 export default function AboutPage() {
-  const { profile, skillDomains, techStack } = portfolioData;
+  const { profile, skillDomains } = portfolioData;
 
   return (
-    <div className="space-y-16 pb-24 pt-4">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-left max-w-3xl space-y-4"
-      >
-        <span className="text-xs font-mono font-bold tracking-widest text-blue-500 dark:text-blue-400 uppercase px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30">
-          01 / BACKGROUND & FOCUS
-        </span>
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white">
-          About {profile.name}
-        </h1>
-        <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          {profile.education} with a strong foundation in Python, Discord bot architectures, security fundamentals, and modern web interfaces.
-        </p>
-      </motion.div>
-
-      {/* Grid: Narrative / Domains & Live Discord Presence with Staggered Scroll Pop-Up */}
-      <ScrollRevealContainer className="grid grid-cols-1 lg:grid-cols-12 gap-8" amount={0.1}>
-        {/* Left Column: Bio Details & Domain Trees (7 cols) */}
-        <div className="lg:col-span-7 space-y-8">
-          {/* Bio Overview */}
-          <ScrollRevealItem>
-            <div className="glass-panel p-8 rounded-3xl space-y-4">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Shield className="w-5 h-5 text-blue-500 dark:text-blue-400" />
-                Focus & Core Philosophy
-              </h3>
-              <div className="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                <p>
-                  I'm a first-year Computer Science Engineering student specializing in <strong>Cyber Security</strong>. My technical journey is driven by building real-world software, starting with <strong>Discord bot systems</strong> in Python and expanding into application security, systems/networks, and interactive frontends.
-                </p>
-                <p>
-                  I actively practice <strong>AI-Assisted Development</strong> — utilizing modern AI to accelerate research, prototyping, and debugging while strictly understanding, optimizing, and maintaining the underlying architecture.
-                </p>
-              </div>
-            </div>
-          </ScrollRevealItem>
-
-          {/* Cybersecurity & Development Domain Trees */}
-          <ScrollRevealItem>
-            <div className="glass-panel p-8 rounded-3xl space-y-6">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Terminal className="w-5 h-5 text-sky-500 dark:text-sky-400" />
-                Domains & Technical Focus
-              </h3>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {skillDomains.map((dom) => {
-                  const Icon = dom.icon;
-                  return (
-                    <div key={dom.domain} className="space-y-3">
-                      <div className="flex items-center gap-2 text-xs font-mono font-bold text-blue-600 dark:text-blue-400 tracking-wider">
-                        <Icon className="w-4 h-4 text-sky-500" />
-                        <span>{dom.domain}</span>
-                      </div>
-
-                      <div className="space-y-2 pl-2 border-l-2 border-slate-300 dark:border-white/10">
-                        {dom.items.map((item) => (
-                          <div key={item} className="text-xs font-mono text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                            <span className="text-slate-400">├──</span>
-                            <span>{item}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </ScrollRevealItem>
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.45 }}
+      className="space-y-4"
+    >
+      {/* Header Strip */}
+      <SignatureCard className="p-6 sm:p-8">
+        <SectionEyebrow
+          num="08"
+          label="BACKGROUND & LIVE STATUS"
+          meta={`${profile.yearOfStudy.toUpperCase()} · ${profile.location.toUpperCase()}`}
+        />
+        <div className="mt-5 max-w-3xl space-y-2">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[var(--sig-text)] tracking-tight">
+            About {profile.name}
+          </h2>
+          <p className="text-xs sm:text-sm text-[var(--sig-muted)] leading-relaxed">
+            {profile.education} ({profile.yearOfStudy}) building Python &amp; TypeScript
+            software, Discord AI systems, defensive security utilities, and modern web
+            interfaces.
+          </p>
         </div>
+      </SignatureCard>
 
-        {/* Right Column: Live Discord Presence & 3D Resume Folder (5 cols) */}
-        <div className="lg:col-span-5 space-y-8">
-          {/* Live Discord Presence Hub */}
-          <ScrollRevealItem>
-            <DiscordPresence defaultDiscordId={profile.discordId} />
-          </ScrollRevealItem>
-
-          {/* 3D Interactive Resume Folder Component */}
-          <ScrollRevealItem>
-            <div className="glass-panel p-8 rounded-3xl flex flex-col items-center justify-center text-center space-y-4">
-              <h4 className="text-base font-bold text-slate-900 dark:text-white">
-                Interactive Resume Dossier
-              </h4>
-              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs font-mono">
-                Inspect and download Ashish Sunil's verified credentials and academic coursework.
+      {/* Main 2-Column Split */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        {/* Left: Philosophy & Domain Tree */}
+        <div className="lg:col-span-7 space-y-4">
+          <SignatureCard className="p-6 sm:p-7 space-y-4">
+            <h3 className="text-sm font-bold tracking-[0.08em] text-[var(--sig-text)] flex items-center gap-2 uppercase">
+              <Shield className="w-4 h-4 text-[var(--sig-accent)]" />
+              <span>Focus &amp; Philosophy</span>
+            </h3>
+            <div className="space-y-3 text-xs sm:text-[13px] text-[var(--sig-muted)] leading-relaxed">
+              <p>
+                I&rsquo;m a first-year Computer Science Engineering student specializing in{' '}
+                <strong className="text-[var(--sig-text)]">Cyber Security</strong>. My work
+                started with <strong className="text-[var(--sig-text)]">Discord bot systems</strong>{' '}
+                in Python and expanded into credential validation, application security,
+                TypeScript AI assistants, and responsive web architecture.
               </p>
-
-              <FloatingFolder
-                label="Ashish_Sunil_Resume.pdf"
-                downloadUrl="/Ashish_Sunil_Resume.pdf"
-              />
+              <p>
+                I practice{' '}
+                <strong className="text-[var(--sig-text)]">AI-Assisted Engineering</strong> —
+                using modern AI to accelerate research, prototyping, and stress-testing while
+                verifying and understanding the underlying code and security boundaries.
+              </p>
             </div>
-          </ScrollRevealItem>
+
+            <div className="pt-3 border-t border-[var(--sig-divider)] text-xs italic text-[var(--sig-accent)]">
+              &ldquo;{profile.quote}&rdquo;
+            </div>
+          </SignatureCard>
+
+          <SignatureCard className="p-6 sm:p-7 space-y-5">
+            <h3 className="text-sm font-bold tracking-[0.08em] text-[var(--sig-text)] flex items-center gap-2 uppercase">
+              <Terminal className="w-4 h-4 text-[var(--sig-accent)]" />
+              <span>Skill Trees</span>
+            </h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {skillDomains.map((dom) => {
+                const Icon = dom.icon;
+                return (
+                  <div key={dom.domain} className="sig-surface p-4 space-y-3">
+                    <div className="flex items-center gap-2 text-[11px] font-bold tracking-[0.1em] text-[var(--sig-accent)]">
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{dom.domain}</span>
+                    </div>
+                    <div className="space-y-2 pl-2 border-l border-[var(--sig-divider)]">
+                      {dom.items.map((item) => (
+                        <div
+                          key={item}
+                          className="text-xs text-[var(--sig-text)] flex items-center gap-2"
+                        >
+                          <span className="text-[var(--sig-muted)]">├──</span>
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </SignatureCard>
         </div>
-      </ScrollRevealContainer>
-    </div>
+
+        {/* Right: Live Discord Presence + Working Resume Download */}
+        <div className="lg:col-span-5 space-y-4">
+          <DiscordPresence defaultDiscordId={profile.discordId} />
+
+          <SignatureCard className="p-6 space-y-4">
+            <div className="flex items-start gap-3.5">
+              <div className="w-11 h-11 rounded-[10px] bg-[var(--sig-chip-bg)] border border-[var(--sig-chip-border)] text-[var(--sig-accent)] flex items-center justify-center shrink-0">
+                <FileText className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h4 className="text-sm font-bold text-[var(--sig-text)]">
+                  Resume Dossier
+                </h4>
+                <p className="text-[11px] text-[var(--sig-muted)] mt-1 leading-relaxed">
+                  Download Ashish Sunil&rsquo;s verified academic summary, skills, and project
+                  list as a PDF.
+                </p>
+              </div>
+            </div>
+
+            <div className="sig-surface px-3.5 py-2.5 flex items-center justify-between gap-3">
+              <span className="text-[11px] text-[var(--sig-text)] truncate">
+                Ashish_Sunil_Resume.pdf
+              </span>
+              <span className="text-[10px] text-[var(--sig-muted)] shrink-0">PDF</span>
+            </div>
+
+            <a
+              href={profile.resumeUrl}
+              download="Ashish_Sunil_Resume.pdf"
+              className="sig-btn-primary w-full py-2.5 px-4 text-xs"
+            >
+              <Download className="w-4 h-4" />
+              <span>Download Resume</span>
+            </a>
+          </SignatureCard>
+        </div>
+      </div>
+    </motion.div>
   );
 }

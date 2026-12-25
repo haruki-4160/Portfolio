@@ -1,43 +1,49 @@
 import React from 'react';
 import { useTheme } from '../../context/ThemeContext';
-import './ThemeSwitch.css';
 import { Sun, Moon } from 'lucide-react';
 import { soundFx } from '../../utils/soundEffects';
 
-export default function ThemeSwitch({ showLabels = false }) {
-  const { isDark, toggleTheme } = useTheme();
+export default function ThemeSwitch() {
+  const { isDark, setTheme } = useTheme();
 
-  const handleToggle = () => {
-    soundFx.playSwitch(!isDark);
-    toggleTheme();
+  const handleSelect = (mode) => {
+    if ((mode === 'dark') === isDark) return;
+    soundFx.playSwitch(mode === 'dark');
+    setTheme(mode);
   };
 
   return (
-    <div className="flex items-center gap-3">
-      {showLabels && (
-        <span className="text-xs font-mono text-slate-400 flex items-center gap-1">
-          <Sun className="w-3.5 h-3.5 text-amber-500" />
-          Light
-        </span>
-      )}
-      <div className="theme-switch-container">
-        <input
-          type="checkbox"
-          name="theme-checkbox"
-          id="theme-checkbox"
-          className="theme-switch-checkbox"
-          checked={isDark}
-          onChange={handleToggle}
-        />
-        <label htmlFor="theme-checkbox" className="theme-switch-label" title={`Switch to ${isDark ? 'Light' : 'Dark'} Mode`}>
-        </label>
-      </div>
-      {showLabels && (
-        <span className="text-xs font-mono text-slate-400 flex items-center gap-1">
-          <Moon className="w-3.5 h-3.5 text-cyan-400" />
-          Dark
-        </span>
-      )}
+    <div
+      className="inline-flex items-center p-1 rounded-[10px] border border-[var(--sig-border)] bg-[var(--sig-surface)] gap-1"
+      role="group"
+      aria-label="Theme Switch"
+    >
+      <button
+        type="button"
+        onClick={() => handleSelect('light')}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[7px] text-[11px] font-mono font-semibold transition-all cursor-pointer ${
+          !isDark
+            ? 'bg-[var(--sig-accent-soft)] text-white shadow-sm'
+            : 'text-[var(--sig-muted)] hover:text-[var(--sig-text)]'
+        }`}
+        title="Light theme"
+      >
+        <Sun className="w-3.5 h-3.5" />
+        <span className="hidden sm:inline">Light</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => handleSelect('dark')}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[7px] text-[11px] font-mono font-semibold transition-all cursor-pointer ${
+          isDark
+            ? 'bg-[var(--sig-accent-soft)] text-white shadow-sm'
+            : 'text-[var(--sig-muted)] hover:text-[var(--sig-text)]'
+        }`}
+        title="Dark theme"
+      >
+        <Moon className="w-3.5 h-3.5" />
+        <span className="hidden sm:inline">Dark</span>
+      </button>
     </div>
   );
 }

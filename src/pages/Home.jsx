@@ -1,280 +1,399 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { portfolioData } from '../data/portfolioData';
-import CyberCard from '../components/CyberCard/CyberCard';
-import CyberProfileCard from '../components/CyberProfileCard/CyberProfileCard';
+import { ArrowUpRight, ArrowRight, Headphones } from 'lucide-react';
+import { portfolioData, LANG_COLOR_MAP } from '../data/portfolioData';
+import SignatureCard, { SectionEyebrow } from '../components/Signature/SignatureCard';
+import MosaicAvatar from '../components/Signature/MosaicAvatar';
+import DotMatrixWordmark from '../components/Signature/DotMatrixWordmark';
+import GitHubTelemetry from '../components/Signature/GitHubTelemetry';
+import TechIcon from '../components/TechIcon/TechIcon';
 import VinylMusicPlayer from '../components/VinylMusicPlayer/VinylMusicPlayer';
-import TakeOffButton from '../components/TakeOffButton/TakeOffButton';
-import { 
-  ArrowRight, 
-  Sparkles, 
-  Terminal, 
-  Send, 
-  Shield, 
-  Bot, 
-  Globe, 
-  Cpu, 
-  Lock, 
-  ExternalLink, 
-  Code2, 
-  Headphones 
-} from 'lucide-react';
+
+const fadeUp = {
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.1 },
+  transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+};
 
 export default function Home({ onNavigate, onSelectProject }) {
-  const { profile, whatIBuild, selectedWorks, techStack } = portfolioData;
+  const { profile, dossier, pillars, techStack, selectedWorks, spotlight } = portfolioData;
 
   return (
-    <div className="space-y-24 pb-20">
-      {/* 🌟 HERO SECTION */}
-      <section className="min-h-[85vh] flex flex-col lg:flex-row items-center justify-between gap-12 pt-8 sm:pt-16">
-        {/* Left Hero Text & Quick Action Badges */}
-        <motion.div 
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="flex-1 space-y-6 max-w-2xl text-left"
-        >
-          {/* Sapphire Status & Education Badge */}
-          <div className="flex items-center gap-3 flex-wrap">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-mono shadow-sm">
-              <Shield className="w-3.5 h-3.5 text-blue-400" />
-              <span>{profile.education}</span>
+    <div className="space-y-4">
+      {/* HERO SIGNATURE CARD */}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <SignatureCard className="px-6 sm:px-10 pt-8 pb-6">
+          {/* Top-right architectural tag */}
+          <div className="flex items-center justify-between mb-4 sm:mb-2">
+            <span className="text-[10px] tracking-[0.14em] text-[var(--sig-muted)] uppercase">
+              PORTFOLIO // EDITION 2026
+            </span>
+            <span className="text-[10px] tracking-[0.14em] text-[var(--sig-muted)] uppercase">
+              SYS // {profile.githubUsername.toUpperCase()}
+            </span>
+          </div>
+
+          {/* Main Hero Split: Circular Mosaic Avatar + Dot-Matrix HARUKI */}
+          <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 py-4">
+            {/* Desktop Avatar */}
+            <div className="hidden sm:flex shrink-0">
+              <MosaicAvatar
+                src={profile.photo}
+                alt={`${profile.name} (${profile.alias})`}
+                size={252}
+                grid={44}
+              />
+            </div>
+            {/* Mobile Avatar */}
+            <div className="flex sm:hidden shrink-0">
+              <MosaicAvatar
+                src={profile.photo}
+                alt={`${profile.name} (${profile.alias})`}
+                size={196}
+                grid={38}
+              />
+            </div>
+
+            {/* Right Column: Dot-Matrix Wordmark & Bio */}
+            <div className="flex-1 w-full min-w-0 space-y-5 text-center lg:text-left">
+              <div className="flex justify-center lg:justify-start">
+                <DotMatrixWordmark text={profile.alias} className="max-w-[560px]" />
+              </div>
+
+              <div className="space-y-2">
+                <h1 className="text-sm sm:text-base font-bold text-[var(--sig-text)] tracking-tight">
+                  {profile.name}
+                  <span className="mx-2 text-[var(--sig-muted)] font-normal">·</span>
+                  <span className="text-[var(--sig-text)]">{profile.education}</span>
+                </h1>
+
+                <p className="text-xs sm:text-[13px] text-[var(--sig-muted)] leading-relaxed max-w-xl mx-auto lg:mx-0">
+                  {profile.roleLines[0]}{' '}
+                  <br className="hidden sm:inline" />
+                  {profile.roleLines[1]}
+                </p>
+              </div>
+
+              {/* Status Pill + Focus Chips */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                <span className="sig-status-pill px-3 py-1.5 text-[10px] tracking-[0.09em]">
+                  <span className="w-2 h-2 rounded-full bg-[var(--sig-status-dot)] sig-pulse" />
+                  <span>{profile.status}</span>
+                </span>
+                {profile.focusChips.map((chip) => (
+                  <span key={chip} className="sig-chip px-2.5 py-1.5 text-[10px] tracking-[0.08em]">
+                    {chip}
+                  </span>
+                ))}
+              </div>
+
+              {/* Primary CTAs */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('projects')}
+                  className="sig-btn-primary px-4 py-2.5 text-xs cursor-pointer"
+                >
+                  <span>View Selected Work</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contact')}
+                  className="sig-btn-ghost px-4 py-2.5 text-xs cursor-pointer"
+                >
+                  <span>Get In Touch</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Headline with Liquid Ice & Deep Sapphire Gradient */}
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
-            Hi, I'm <br />
-            <span className="bg-gradient-to-r from-[#f0f9ff] via-[#60a5fa] to-[#2563eb] dark:from-[#f0f9ff] dark:via-[#93c5fd] dark:to-[#3b82f6] bg-clip-text text-transparent drop-shadow-[0_2px_15px_rgba(59,130,246,0.3)]">
-              {profile.name}
+          {/* Terminal Footer Row */}
+          <div className="mt-4 pt-4 border-t border-[var(--sig-divider)] flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] sm:text-[11px]">
+            <div className="flex items-center gap-2">
+              <span className="text-[var(--sig-accent)] font-semibold">haruki@github:~$</span>
+              <span className="text-[var(--sig-muted)]">whoami → ashish_sunil</span>
+            </div>
+            <span className="text-[var(--sig-muted)] tracking-[0.08em] uppercase">
+              APPSEC · AI · WEB &nbsp;•&nbsp; B.TECH CSE
             </span>
-          </h1>
-
-          {/* Subtitle / Focus Accent */}
-          <div className="text-sm font-mono text-sky-500 dark:text-sky-400 font-semibold flex items-center gap-2">
-            <span className="text-blue-500 dark:text-blue-400">#</span>
-            <span>Focus: {profile.specialty} · {profile.primaryLanguage}</span>
           </div>
+        </SignatureCard>
+      </motion.div>
 
-          {/* Bio Subtext */}
-          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-            {profile.tagline}
-          </p>
+      {/* 01 // PROFILE & FOCUS */}
+      <motion.div {...fadeUp}>
+        <SignatureCard className="p-6 sm:p-8">
+          <SectionEyebrow
+            num="01"
+            label="PROFILE & FOCUS"
+            meta="cat profile.yml  •  4 PILLARS"
+          />
 
-          {/* Action CTAs with Paper Plane Take-Off Animation */}
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <TakeOffButton
-              text="View Selected Work"
-              sentText="Navigating..."
-              variant="primary"
-              onClick={() => onNavigate('projects')}
-            />
-
-            <TakeOffButton
-              text="Get In Touch"
-              sentText="Opening..."
-              variant="secondary"
-              onClick={() => onNavigate('contact')}
-            />
-          </div>
-
-          {/* Quick Metrics */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-slate-200 dark:border-white/10">
-            {profile.stats.map((stat) => (
-              <div key={stat.label}>
-                <div className="text-2xl font-black text-slate-900 dark:text-white font-mono">
-                  {stat.value}
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            {/* Left: profile.yml Terminal Dossier */}
+            <div className="lg:col-span-5 sig-surface overflow-hidden flex flex-col">
+              <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--sig-divider)]">
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-[var(--sig-accent)] opacity-90" />
+                    <span className="w-2 h-2 rounded-full bg-[var(--sig-muted)] opacity-55" />
+                    <span className="w-2 h-2 rounded-full bg-[var(--sig-border)]" />
+                  </div>
+                  <span className="text-[11px] font-semibold text-[var(--sig-muted)] ml-1">
+                    profile.yml
+                  </span>
                 </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  {stat.label}
-                </div>
+                <span className="text-[10px] font-bold tracking-[0.1em] text-[var(--sig-accent)]">
+                  YAML
+                </span>
               </div>
-            ))}
-          </div>
-        </motion.div>
 
-        {/* Right Hero Column: 3D Cyber Profile Card */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="shrink-0 flex items-center justify-center py-4 relative z-10"
-        >
-          {/* Ambient sapphire back glow */}
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-sky-400/20 rounded-3xl blur-3xl -z-10" />
+              <div className="p-5 space-y-3 text-xs sm:text-[13px] flex-1 flex flex-col justify-center">
+                {dossier.map((row) => (
+                  <div key={row.key} className="grid grid-cols-[78px_12px_1fr] items-center">
+                    <span className="text-[var(--sig-accent)] font-medium">{row.key}</span>
+                    <span className="text-[var(--sig-muted)]">:</span>
+                    {row.accent ? (
+                      <span className="sig-status-pill px-2.5 py-0.5 text-[11px] w-fit">
+                        {row.value}
+                      </span>
+                    ) : (
+                      <span className="text-[var(--sig-text)] truncate" title={row.value}>
+                        {row.value}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
 
-          {/* 3D Cyber Profile Card */}
-          <CyberProfileCard onNavigate={onNavigate} />
-        </motion.div>
-      </section>
-
-      {/* 🎧 Dedicated Ambient Vinyl Music Lounge */}
-      <motion.section
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-200/80 dark:border-white/10 shadow-lg"
-      >
-        <div className="space-y-1 text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-2">
-            <span className="p-1.5 rounded-lg bg-blue-500/10 text-blue-500">
-              <Headphones className="w-4 h-4" />
-            </span>
-            <span className="text-xs font-mono font-bold tracking-wider text-blue-500 dark:text-blue-400 uppercase">
-              AUDIO LOUNGE
-            </span>
-          </div>
-          <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-            Curated Soundtrack & Vibing
-          </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md">
-            Hover over the vinyl player to expand controls, scrub through the track, or adjust volume.
-          </p>
-        </div>
-
-        {/* Standalone Vinyl Player with Volume Controller */}
-        <div className="shrink-0">
-          <VinylMusicPlayer />
-        </div>
-      </motion.section>
-
-      {/* 02 / WHAT I BUILD */}
-      <section className="space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <span className="text-xs font-mono font-bold tracking-widest text-blue-500 dark:text-blue-400 uppercase">
-              02 / DOMAINS
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-              What I Build
-            </h2>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {whatIBuild.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <motion.div 
-                key={item.id}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                whileHover={{ y: -4 }}
-                className="glass-panel p-6 sm:p-7 rounded-3xl space-y-4 border border-slate-200/80 dark:border-white/10 transition-shadow hover:shadow-xl group"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="p-3 rounded-2xl bg-blue-500/10 text-blue-500 dark:text-blue-400 group-hover:bg-blue-500/20 transition-colors">
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <span className="text-[10px] font-mono tracking-widest text-slate-400 dark:text-slate-500 uppercase">
-                    {item.subtitle}
-                  </span>
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                    {item.description}
+            {/* Right: 2×2 Focus Pillars Bento */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {pillars.map((pillar) => (
+                <div
+                  key={pillar.id}
+                  className="relative sig-surface p-5 flex flex-col justify-between gap-4 hover:border-[var(--sig-accent-soft)] transition-colors"
+                >
+                  <span
+                    className="absolute top-0 left-5 w-11 h-[2.5px] rounded-b-sm"
+                    style={{ backgroundColor: 'var(--sig-accent)' }}
+                    aria-hidden="true"
+                  />
+                  <div className="flex items-center gap-3 pt-1">
+                    <span className="sig-chip px-2 py-0.5 text-[10px]">
+                      {pillar.code}
+                    </span>
+                    <h3 className="text-xs sm:text-sm font-bold text-[var(--sig-text)]">
+                      {pillar.title}
+                    </h3>
+                  </div>
+                  <p className="text-[11px] sm:text-xs text-[var(--sig-muted)] leading-relaxed">
+                    {pillar.desc}
                   </p>
                 </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 03 / SELECTED WORK */}
-      <section className="space-y-8">
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-xs font-mono font-bold tracking-widest text-blue-500 dark:text-blue-400 uppercase">
-              03 / SELECTED WORK
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-              Featured Projects & Systems
-            </h2>
+              ))}
+            </div>
           </div>
-          <button
-            onClick={() => onNavigate('projects')}
-            className="text-xs font-mono text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
-          >
-            <span>View all repositories</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
+        </SignatureCard>
+      </motion.div>
 
-        {/* Selected Work Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
-          {selectedWorks.map((work, idx) => (
-            <motion.div
-              key={work.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="w-full flex justify-center"
-            >
-              <CyberCard
-                title={work.title}
-                subtitle={work.type.toUpperCase()}
-                highlight={work.highlight}
-                prompt="VIEW SPECS"
-                description={work.description}
-                tags={work.stack}
-                badge={work.badge}
-                githubUrl={work.githubUrl}
-                onClick={() => onSelectProject(work)}
-              />
-            </motion.div>
-          ))}
-        </div>
-      </section>
+      {/* 02 // STACK · TOOLBOX */}
+      <motion.div {...fadeUp}>
+        <SignatureCard className="p-6 sm:p-8">
+          <SectionEyebrow
+            num="02"
+            label="STACK · TOOLBOX"
+            meta={`${techStack.length} TECHNOLOGIES`}
+          />
 
-      {/* 04 / STACK & ARSENAL */}
-      <section className="space-y-6">
-        <div className="space-y-1 text-center sm:text-left">
-          <span className="text-xs font-mono font-bold tracking-widest text-blue-500 dark:text-blue-400 uppercase">
-            04 / STACK
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-            Technologies & Tools
-          </h2>
-        </div>
-
-        {/* Devicon Icons Floating Strip */}
-        <motion.div 
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="glass-panel p-6 sm:p-8 rounded-3xl"
-        >
-          <div className="flex flex-wrap items-center justify-center sm:justify-between gap-6">
-            {techStack.map((tech) => (
-              <div 
-                key={tech.name} 
-                className="flex flex-col items-center gap-2 group cursor-pointer"
-                title={tech.name}
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+            {techStack.map((tech, idx) => (
+              <div
+                key={tech}
+                className="relative sig-surface px-3 py-4 flex flex-col items-center justify-center gap-2.5 group hover:border-[var(--sig-accent-soft)] transition-all"
+                title={tech}
               >
-                <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-300 dark:border-white/10 flex items-center justify-center p-2.5 group-hover:scale-110 group-hover:border-blue-500/50 transition-all shadow-sm">
-                  <img
-                    src={tech.icon}
-                    alt={tech.name}
-                    className="w-full h-full object-contain filter group-hover:drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]"
-                  />
+                <span
+                  className="absolute top-0 left-3 w-5 h-[2px] rounded-b-sm opacity-65"
+                  style={{ backgroundColor: 'var(--sig-accent)' }}
+                  aria-hidden="true"
+                />
+                <span className="absolute top-2 right-2.5 text-[9px] text-[var(--sig-muted)] opacity-60 tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <div className="w-11 h-11 rounded-[10px] bg-[var(--sig-chip-bg)] border border-[var(--sig-chip-border)] text-[var(--sig-accent)] flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <TechIcon name={tech} className="w-5 h-5" />
                 </div>
-                <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">
-                  {tech.name}
+                <span className="text-[11px] font-semibold text-[var(--sig-text)] truncate max-w-full">
+                  {tech}
                 </span>
               </div>
             ))}
           </div>
-        </motion.div>
-      </section>
+        </SignatureCard>
+      </motion.div>
+
+      {/* 03, 04, 05 // LIVE GITHUB TELEMETRY */}
+      <motion.div {...fadeUp}>
+        <GitHubTelemetry username={profile.githubUsername} />
+      </motion.div>
+
+      {/* 06 // SELECTED WORK */}
+      <motion.div {...fadeUp} className="space-y-4">
+        {/* Heading Strip */}
+        <SignatureCard className="px-6 sm:px-8 py-5" retLen={7}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-mono text-sm sm:text-base font-bold tracking-[0.09em] text-[var(--sig-text)] flex items-center gap-2 uppercase">
+              <span className="text-[var(--sig-accent)]">06</span>
+              <span className="text-[var(--sig-muted)] font-normal">//</span>
+              <span>SELECTED WORK</span>
+            </h2>
+            <div className="flex items-center gap-4">
+              <span className="hidden sm:inline text-[10px] sm:text-[11px] tracking-[0.1em] text-[var(--sig-muted)] uppercase">
+                {selectedWorks.length + 1} BUILDS &nbsp;•&nbsp; REPOSITORIES &amp; BOTS
+              </span>
+              <button
+                type="button"
+                onClick={() => onNavigate('projects')}
+                className="text-[11px] font-semibold text-[var(--sig-accent)] hover:underline inline-flex items-center gap-1 cursor-pointer"
+              >
+                <span>All repos</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </SignatureCard>
+
+        {/* 2-Column Numbered Project Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {selectedWorks.map((work, idx) => {
+            const langColor = LANG_COLOR_MAP[work.language] || 'var(--sig-accent)';
+            return (
+              <SignatureCard
+                key={work.id}
+                interactive
+                onClick={() => onSelectProject(work)}
+                className="p-6 flex flex-col justify-between gap-5 group"
+              >
+                <div className="space-y-3.5">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="sig-chip px-2 py-0.5 text-[10px] shrink-0">
+                        {work.code || String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <h3 className="text-sm sm:text-base font-bold text-[var(--sig-text)] truncate group-hover:text-[var(--sig-accent)] transition-colors">
+                        {work.title}
+                      </h3>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-[var(--sig-muted)] group-hover:text-[var(--sig-accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                  </div>
+
+                  <p className="text-xs sm:text-[13px] text-[var(--sig-muted)] leading-relaxed line-clamp-2">
+                    {work.description}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 text-[11px] font-semibold text-[var(--sig-text)]">
+                    <span
+                      className="w-2.5 h-2.5 rounded-full"
+                      style={{ backgroundColor: langColor }}
+                    />
+                    <span>{work.language}</span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {work.tags.slice(0, 4).map((tag) => (
+                      <span key={tag} className="sig-chip px-2.5 py-1 text-[10px]">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </SignatureCard>
+            );
+          })}
+        </div>
+
+        {/* Full-Width Spotlight Strip: Celeste / Celune */}
+        {spotlight && (
+          <SignatureCard
+            interactive
+            onClick={() => onSelectProject(spotlight)}
+            className="p-6 sm:p-7 group"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+              <div className="w-14 h-14 rounded-[12px] bg-[var(--sig-chip-bg)] border border-[var(--sig-chip-border)] text-[var(--sig-accent)] flex items-center justify-center shrink-0">
+                <TechIcon name="Discord" className="w-7 h-7" />
+              </div>
+
+              <div className="flex-1 min-w-0 space-y-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h3 className="text-base sm:text-lg font-bold tracking-[0.04em] text-[var(--sig-text)] group-hover:text-[var(--sig-accent)] transition-colors">
+                    {spotlight.name}
+                  </h3>
+                  <span className="sig-status-pill px-2.5 py-0.5 text-[10px] tracking-[0.08em]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--sig-status-dot)] sig-pulse" />
+                    {spotlight.badge}
+                  </span>
+                </div>
+
+                <p className="text-xs sm:text-[13px] text-[var(--sig-muted)] leading-relaxed">
+                  {spotlight.description}
+                </p>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <span className="inline-flex items-center gap-2 text-[11px] font-semibold text-[var(--sig-text)]">
+                    <span
+                      className="w-2.5 h-2.5 rounded-full"
+                      style={{ backgroundColor: LANG_COLOR_MAP[spotlight.language] || 'var(--sig-accent)' }}
+                    />
+                    {spotlight.language}
+                  </span>
+
+                  <div className="flex flex-wrap gap-2">
+                    {spotlight.tags.map((tag) => (
+                      <span key={tag} className="sig-chip px-2.5 py-1 text-[10px]">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </SignatureCard>
+        )}
+      </motion.div>
+
+      {/* Ambient Audio Lounge Strip */}
+      <motion.div {...fadeUp}>
+        <SignatureCard className="p-6 sm:p-7">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="space-y-1.5 text-center md:text-left">
+              <div className="flex items-center justify-center md:justify-start gap-2 text-[10px] font-bold tracking-[0.14em] text-[var(--sig-accent)] uppercase">
+                <Headphones className="w-3.5 h-3.5" />
+                <span>AUDIO LOUNGE</span>
+              </div>
+              <h3 className="text-sm sm:text-base font-bold text-[var(--sig-text)]">
+                Curated Soundtrack &amp; Focus Loop
+              </h3>
+              <p className="text-[11px] sm:text-xs text-[var(--sig-muted)] max-w-md">
+                Hover the deck to expand timeline scrubbing, restart, and volume controls.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <VinylMusicPlayer />
+            </div>
+          </div>
+        </SignatureCard>
+      </motion.div>
     </div>
   );
 }

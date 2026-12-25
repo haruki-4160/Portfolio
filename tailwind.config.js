@@ -8,33 +8,59 @@ export default {
   theme: {
     extend: {
       colors: {
-        cyber: {
-          blue: '#00a2ff',
-          neon: '#00ffaa',
-          purple: '#5c67ff',
-          violet: '#ad51ff',
-          dark: '#0a0a0f',
-          surface: '#121218',
-          card: '#16161e',
-          lightBg: '#f8fafc',
-          lightCard: '#ffffff',
-          retroGold: '#dcb483',
-          retroOrange: '#d16e5a'
+        sig: {
+          bg: 'var(--sig-bg)',
+          canvas: 'var(--sig-canvas)',
+          surface: 'var(--sig-surface)',
+          panel: 'var(--sig-panel)',
+          border: 'var(--sig-border)',
+          divider: 'var(--sig-divider)',
+          text: 'var(--sig-text)',
+          muted: 'var(--sig-muted)',
+          accent: 'var(--sig-accent)',
+          accentSoft: 'var(--sig-accent-soft)',
+          accentRing: 'var(--sig-accent-ring)',
+          reticle: 'var(--sig-reticle)',
+          chipBg: 'var(--sig-chip-bg)',
+          chipBorder: 'var(--sig-chip-border)',
+          chipText: 'var(--sig-chip-text)',
+          statusBg: 'var(--sig-status-bg)',
+          statusBorder: 'var(--sig-status-border)',
+          statusText: 'var(--sig-status-text)',
+          statusDot: 'var(--sig-status-dot)',
         }
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
+        mono: ['"JetBrains Mono"', '"SFMono-Regular"', 'Consolas', '"Liberation Mono"', 'Menlo', 'monospace'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+      borderRadius: {
+        card: '14px',
       },
       animation: {
+        'sig-orbit': 'sigOrbit 24s linear infinite',
+        'sig-blink': 'sigBlink 1.15s steps(1, end) infinite',
+        'sig-pulse': 'sigPulse 4.5s ease-in-out infinite',
+        'sig-wave': 'sigWave 2.6s ease-in-out infinite',
         'spin-slow': 'spin 12s linear infinite',
-        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
       },
       keyframes: {
-        pulseGlow: {
-          '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
-          '50%': { opacity: '0.8', transform: 'scale(1.05)' },
-        }
+        sigOrbit: {
+          from: { transform: 'rotate(0deg)' },
+          to: { transform: 'rotate(360deg)' },
+        },
+        sigBlink: {
+          '0%, 48%': { opacity: '1' },
+          '50%, 100%': { opacity: '0.08' },
+        },
+        sigPulse: {
+          '0%, 100%': { opacity: '0.95' },
+          '50%': { opacity: '0.38' },
+        },
+        sigWave: {
+          '0%, 100%': { transform: 'scaleY(0.35)', opacity: '0.48' },
+          '50%': { transform: 'scaleY(1)', opacity: '1' },
+        },
       }
     },
   },

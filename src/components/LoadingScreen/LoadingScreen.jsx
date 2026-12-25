@@ -1,16 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import './LoadingScreen.css';
+import { Reticles } from '../Signature/SignatureCard';
 
 export default function LoadingScreen({ onComplete }) {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    // 3 Second custom delay
     const timer = setTimeout(() => {
       setVisible(false);
       if (onComplete) onComplete();
-    }, 3000);
+    }, 1150);
 
     return () => clearTimeout(timer);
   }, [onComplete]);
@@ -21,62 +20,37 @@ export default function LoadingScreen({ onComplete }) {
         <motion.div
           key="loader"
           initial={{ opacity: 1 }}
-          exit={{ 
-            opacity: 0, 
-            scale: 1.08,
-            filter: "blur(24px)",
-            pointerEvents: "none"
-          }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="loading-screen-overlay"
+          exit={{ opacity: 0, filter: 'blur(8px)', pointerEvents: 'none' }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[var(--sig-canvas)] text-[var(--sig-text)] sig-dot-grid px-6"
         >
-          {/* Logo Crest Floating Above */}
-          <motion.div
-            initial={{ opacity: 0, y: -20, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="mb-8 flex flex-col items-center gap-3"
-          >
-            <div className="w-14 h-14 rounded-2xl overflow-hidden ring-2 ring-white/20 shadow-2xl bg-black/50">
-              <img
-                src="/haruki-logo.png"
-                alt="Haruki Crest"
-                className="w-full h-full object-cover"
+          <div className="relative sig-card sig-top-hairline w-full max-w-sm p-8 text-center space-y-5">
+            <Reticles pad={10} len={8} />
+            <div className="flex items-center justify-center gap-2 text-[10px] tracking-[0.18em] text-[var(--sig-muted)] uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--sig-accent)] sig-pulse" />
+              <span>SYS // HARUKI-4160</span>
+            </div>
+
+            <div className="font-mono text-lg sm:text-xl font-bold tracking-[0.14em] flex items-center justify-center gap-1.5">
+              <span className="text-[var(--sig-accent)]">$</span>
+              <span>init haruki.sys</span>
+              <span className="inline-block w-2.5 h-5 bg-[var(--sig-accent)] rounded-[2px] sig-blink" />
+            </div>
+
+            <div className="h-[3px] w-full rounded-full bg-[var(--sig-sq-0)] overflow-hidden">
+              <motion.div
+                initial={{ width: '0%' }}
+                animate={{ width: '100%' }}
+                transition={{ duration: 0.95, ease: 'easeInOut' }}
+                className="h-full rounded-full"
+                style={{ backgroundColor: 'var(--sig-accent)' }}
               />
             </div>
-            <div className="text-xs font-mono font-bold tracking-[0.25em] text-slate-300 dark:text-slate-200">
-              ASHISH SUNIL // HARUKI
+
+            <div className="text-[11px] text-[var(--sig-muted)]">
+              Loading modules & telemetry...
             </div>
-          </motion.div>
-
-          {/* User's Exact Custom Animated Loader */}
-          <div className="loader-wrapper">
-            <span className="loader-letter">L</span>
-            <span className="loader-letter">o</span>
-            <span className="loader-letter">a</span>
-            <span className="loader-letter">d</span>
-            <span className="loader-letter">i</span>
-            <span className="loader-letter">n</span>
-            <span className="loader-letter">g</span>
-            <span className="loader-letter">.</span>
-            <span className="loader-letter">.</span>
-
-            <div className="loader-bg-1"></div>
-            <div className="loader-bg-2"></div>
-
-            <div className="loader"></div>
           </div>
-
-          {/* Subtitle Progress Status */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.85 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="mt-8 text-xs font-mono text-sky-400 tracking-widest uppercase flex items-center gap-2"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-ping" />
-            <span>Initializing Core & Systems...</span>
-          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

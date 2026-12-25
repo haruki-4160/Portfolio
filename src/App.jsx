@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ThemeProvider } from './context/ThemeContext';
+import { motion } from 'framer-motion';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import SmoothScroll from './components/SmoothScroll/SmoothScroll';
 import ScrollProgress from './components/ScrollProgress/ScrollProgress';
 import LoadingScreen from './components/LoadingScreen/LoadingScreen';
@@ -9,19 +9,65 @@ import AppleDock from './components/AppleDock/AppleDock';
 import ThemeSwitch from './components/ThemeSwitch/ThemeSwitch';
 import SoundToggle from './components/SoundToggle/SoundToggle';
 import ProjectModal from './components/ProjectModal/ProjectModal';
-import { GithubIcon, DiscordIcon, LinkedinIcon, InstagramIcon } from './components/Icons/SocialIcons';
-import { Mail } from 'lucide-react';
+import SignatureCard from './components/Signature/SignatureCard';
+import { portfolioData } from './data/portfolioData';
 import Home from './pages/Home';
 import ProjectsPage from './pages/ProjectsPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 
+function TerminalFooter() {
+  const { isDark } = useTheme();
+  const { footer } = portfolioData;
+  const squares = isDark
+    ? ['#322C4C', '#594C89', '#8A6BE8', '#C9BBFD']
+    : ['#CFC7EA', '#A593DE', '#7151CE', '#4F33A8'];
+
+  const barCount = 48;
+
+  return (
+    <SignatureCard className="px-6 sm:px-8 py-5 sm:py-6" retLen={7}>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-[13px]">
+        <div className="flex items-center gap-2 font-semibold text-[var(--sig-text)] min-w-0">
+          <span className="text-[var(--sig-accent)]">$</span>
+          <span className="truncate">{footer.left}</span>
+          <span className="inline-block w-2 h-4 rounded-[2px] bg-[var(--sig-accent)] sig-blink shrink-0" />
+        </div>
+        <div className="text-[11px] sm:text-xs text-[var(--sig-muted)] shrink-0">
+          {footer.right}
+        </div>
+      </div>
+
+      {/* Animated 48-bar Lavender & Silver Signal Equalizer */}
+      <div
+        className="mt-5 h-7 flex items-center justify-between gap-[3px] sm:gap-[6px]"
+        aria-hidden="true"
+      >
+        {Array.from({ length: barCount }).map((_, i) => {
+          const height = 10 + Math.round(Math.abs(Math.sin(i * 0.42)) * 18);
+          return (
+            <span
+              key={i}
+              className="flex-1 max-w-[16px] rounded-[3px] sig-wave"
+              style={{
+                height: `${height}px`,
+                backgroundColor: squares[i % squares.length],
+                animationDelay: `${((i * 0.08) % 2.4).toFixed(2)}s`,
+              }}
+            />
+          );
+        })}
+      </div>
+    </SignatureCard>
+  );
+}
+
 function PortfolioApp() {
+  const { profile } = portfolioData;
   const [activeTab, setActiveTab] = useState('home');
   const [selectedProject, setSelectedProject] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Scroll spy with active section detector
   useEffect(() => {
     const sections = ['home', 'projects', 'about', 'contact'];
     const handleScroll = () => {
@@ -49,152 +95,98 @@ function PortfolioApp() {
     const el = document.getElementById(sectionId);
     if (el) {
       if (window.lenis) {
-        window.lenis.scrollTo(el, { offset: -70, duration: 1.4 });
+        window.lenis.scrollTo(el, { offset: -76, duration: 1.0 });
       } else {
-        const yOffset = -70;
-        const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        const y = el.getBoundingClientRect().top + window.pageYOffset - 76;
         window.scrollTo({ top: y, behavior: 'smooth' });
       }
     }
   };
 
   return (
-    <div className="min-h-screen relative flex flex-col justify-between text-slate-900 dark:text-slate-100 selection:bg-[#3b82f6]/30 selection:text-[#93c5fd]">
-      {/* Custom 3-Second Loading Screen with Smooth Fade/Blur Exit */}
+    <div className="min-h-screen relative flex flex-col text-[var(--sig-text)]">
       <LoadingScreen onComplete={() => setLoading(false)} />
-
-      {/* Top Scroll Progress Indicator */}
       <ScrollProgress />
-
-      {/* Dynamic Parallax Background */}
       <BackgroundGrid />
 
-      {/* Main App Container with Cinematic Reveal Transition */}
       <motion.div
-        initial={{ opacity: 0, y: 15, filter: 'blur(10px)' }}
-        animate={!loading ? { opacity: 1, y: 0, filter: 'blur(0px)' } : { opacity: 0, y: 15, filter: 'blur(10px)' }}
-        transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-        className="flex flex-col min-h-screen justify-between"
+        initial={{ opacity: 0 }}
+        animate={!loading ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 flex flex-col min-h-screen"
       >
-        {/* Top Header Bar */}
-        <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/80 dark:bg-[#070b14]/85 border-b border-blue-500/20 dark:border-blue-500/20 shadow-sm transition-colors duration-300">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-            {/* Logo / Crest with Favicon */}
+        {/* Sticky Signature Top Bar */}
+        <header
+          className="sticky top-0 z-40 w-full backdrop-blur-md border-b border-[var(--sig-border)] transition-colors duration-300"
+          style={{ backgroundColor: 'var(--sig-bar-bg)' }}
+        >
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
             <button
+              type="button"
               onClick={() => handleNavigate('home')}
-              className="flex items-center gap-3 group text-left cursor-pointer"
+              className="flex items-center gap-3 group text-left cursor-pointer min-w-0"
             >
-              <div className="relative w-10 h-10 rounded-xl overflow-hidden ring-1 ring-white/20 dark:ring-white/10 group-hover:scale-105 transition-transform bg-black/40 shadow-md">
+              <div className="w-8 h-8 rounded-[8px] overflow-hidden border border-[var(--sig-border)] bg-[var(--sig-surface)] shrink-0 group-hover:border-[var(--sig-accent)] transition-colors">
                 <img
-                  src="/haruki-logo.png"
+                  src={profile.crest}
                   alt="Haruki Crest"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div>
-                <div className="font-extrabold text-sm sm:text-base tracking-widest text-slate-900 dark:text-white flex items-center gap-1.5 font-mono">
-                  HARUKI
-                  <span className="text-sky-500 text-xs">✦</span>
-                </div>
-                <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 hidden sm:block">
-                  ASHISH SUNIL // CYBERSECURITY
+              <div className="min-w-0">
+                <div className="font-mono font-bold text-xs sm:text-sm tracking-[0.06em] text-[var(--sig-text)] truncate">
+                  {profile.alias}
+                  <span className="text-[var(--sig-muted)] font-normal mx-1.5">//</span>
+                  <span className="text-[var(--sig-accent)] font-medium">
+                    @{profile.githubUsername}
+                  </span>
+                  <span className="hidden md:inline text-[var(--sig-muted)] font-normal">
+                    {' '}· Signature Edition
+                  </span>
                 </div>
               </div>
             </button>
 
-            {/* Right Header: Sound Toggle + 3D Skeuomorphic Theme Switch */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
               <SoundToggle />
-              <ThemeSwitch showLabels={false} />
+              <ThemeSwitch />
             </div>
           </div>
         </header>
 
-        {/* Main Continuous Scroll Feed */}
-        <main className="max-w-6xl mx-auto px-4 sm:px-6 w-full flex-1 pt-6 sm:pt-10 z-10 space-y-24 sm:space-y-36">
-          {/* Section 1: Home / Hero */}
-          <section id="home" className="scroll-mt-24">
-            <Home onNavigate={handleNavigate} onSelectProject={setSelectedProject} />
-          </section>
+        {/* Centered Signature Sheet */}
+        <div className="max-w-[1280px] w-full mx-auto px-3 sm:px-5 pt-5 sm:pt-7 pb-28 sm:pb-32 flex-1">
+          <div
+            className="rounded-[16px] border border-[var(--sig-border)] p-3 sm:p-5 space-y-6 transition-colors duration-300"
+            style={{ backgroundColor: 'var(--sig-sheet)' }}
+          >
+            <main className="space-y-6">
+              <section id="home" className="scroll-mt-24">
+                <Home onNavigate={handleNavigate} onSelectProject={setSelectedProject} />
+              </section>
 
-          {/* Section 2: Projects */}
-          <section id="projects" className="scroll-mt-24">
-            <ProjectsPage onSelectProject={setSelectedProject} />
-          </section>
+              <section id="projects" className="scroll-mt-24">
+                <ProjectsPage onSelectProject={setSelectedProject} />
+              </section>
 
-          {/* Section 3: About & Journey */}
-          <section id="about" className="scroll-mt-24">
-            <AboutPage />
-          </section>
+              <section id="about" className="scroll-mt-24">
+                <AboutPage />
+              </section>
 
-          {/* Section 4: Contact */}
-          <section id="contact" className="scroll-mt-24">
-            <ContactPage />
-          </section>
-        </main>
+              <section id="contact" className="scroll-mt-24">
+                <ContactPage />
+              </section>
+            </main>
 
-        {/* Footer with Real Verified Social Links */}
-        <footer className="w-full text-center py-10 pb-32 text-xs font-mono text-slate-500 dark:text-slate-500 border-t border-slate-200/50 dark:border-white/5 z-10">
-          <div className="flex items-center justify-center gap-2 mb-3">
-            <img src="/haruki-logo.png" alt="Logo" className="w-6 h-6 opacity-80" />
-            <span className="font-bold text-slate-800 dark:text-slate-200 tracking-wider">ASHISH SUNIL · HARUKI</span>
+            {/* Terminal Footer Card */}
+            <footer>
+              <TerminalFooter />
+            </footer>
           </div>
-
-          {/* Clickable Socials Bar */}
-          <div className="flex items-center justify-center gap-4 my-4">
-            <a
-              href="https://github.com/haruki-4160"
-              target="_blank"
-              rel="noreferrer"
-              className="p-2.5 rounded-xl bg-slate-200/80 hover:bg-slate-300 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-all shadow-sm hover:scale-105"
-              title="GitHub Profile"
-            >
-              <GithubIcon className="w-4 h-4" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/ashish-sunil-159503364"
-              target="_blank"
-              rel="noreferrer"
-              className="p-2.5 rounded-xl bg-slate-200/80 hover:bg-slate-300 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 hover:text-[#0077B5] transition-all shadow-sm hover:scale-105"
-              title="LinkedIn Profile"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-            </a>
-            <a
-              href="https://www.instagram.com/huesofharuki?igsi=MW5mcWQ0cXFtN3ppNg%3D%3D"
-              target="_blank"
-              rel="noreferrer"
-              className="p-2.5 rounded-xl bg-slate-200/80 hover:bg-slate-300 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 hover:text-[#E4405F] transition-all shadow-sm hover:scale-105"
-              title="Instagram (@huesofharuki)"
-            >
-              <InstagramIcon className="w-4 h-4" />
-            </a>
-            <a
-              href="https://discord.com/users/1098483466926030869"
-              target="_blank"
-              rel="noreferrer"
-              className="p-2.5 rounded-xl bg-slate-200/80 hover:bg-slate-300 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 hover:text-[#5865F2] transition-all shadow-sm hover:scale-105"
-              title="Discord Profile"
-            >
-              <DiscordIcon className="w-4 h-4" />
-            </a>
-            <a
-              href="mailto:ashishsunil4160@gmail.com"
-              className="p-2.5 rounded-xl bg-slate-200/80 hover:bg-slate-300 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 hover:text-blue-500 dark:hover:text-sky-400 transition-all shadow-sm hover:scale-105"
-              title="Direct Email"
-            >
-              <Mail className="w-4 h-4" />
-            </a>
-          </div>
-
-          <p>© {new Date().getFullYear()} Ashish Sunil. Built with React, Tailwind CSS, & Vite.</p>
-        </footer>
+        </div>
       </motion.div>
 
-      {/* Floating Apple Dock Navbar */}
       <AppleDock activeTab={activeTab} onNavigate={handleNavigate} />
-
-      {/* Featured Project Case Study Pop-Up Modal */}
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </div>
   );
